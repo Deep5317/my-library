@@ -5,6 +5,7 @@
 
     <modelVersion>4.0.0</modelVersion>
 
+    <!-- Basic Info -->
     <groupId>io.github.deep5317</groupId>
     <artifactId>my-library</artifactId>
     <version>1.0.0</version>
@@ -14,6 +15,7 @@
     <description>Sample library published to Maven Central</description>
     <url>https://github.com/deep5317/my-library</url>
 
+    <!-- License -->
     <licenses>
         <license>
             <name>MIT License</name>
@@ -21,6 +23,7 @@
         </license>
     </licenses>
 
+    <!-- Developer Info -->
     <developers>
         <developer>
             <id>deep5317</id>
@@ -29,12 +32,32 @@
         </developer>
     </developers>
 
+    <!-- SCM Info -->
     <scm>
         <connection>scm:git:git://github.com/deep5317/my-library.git</connection>
         <developerConnection>scm:git:ssh://github.com:deep5317/my-library.git</developerConnection>
         <url>https://github.com/deep5317/my-library</url>
     </scm>
 
+    <!-- Java Version -->
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <!-- Dependencies -->
+    <dependencies>
+        <!-- JUnit for tests -->
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <!-- Deployment to Maven Central -->
     <distributionManagement>
         <repository>
             <id>central</id>
@@ -45,6 +68,13 @@
     <build>
         <plugins>
 
+            <!-- Compiler Plugin -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+
             <!-- Source JAR -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -52,6 +82,7 @@
                 <version>3.3.0</version>
                 <executions>
                     <execution>
+                        <id>attach-sources</id>
                         <goals>
                             <goal>jar</goal>
                         </goals>
@@ -66,6 +97,7 @@
                 <version>3.6.3</version>
                 <executions>
                     <execution>
+                        <id>attach-javadocs</id>
                         <goals>
                             <goal>jar</goal>
                         </goals>
@@ -80,6 +112,7 @@
                 <version>3.2.4</version>
                 <executions>
                     <execution>
+                        <id>sign-artifacts</id>
                         <phase>verify</phase>
                         <goals>
                             <goal>sign</goal>
