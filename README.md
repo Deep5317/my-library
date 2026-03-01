@@ -1,4 +1,3 @@
----
 
 # Maven Central Deployment Documentation
 
